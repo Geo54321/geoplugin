@@ -21,6 +21,11 @@ Notes are stored in a SQLite database found at [serverDir]/plugins/GeoPlugin/Geo
 | /promotion [username] [rank] | GeoPlugin.commands.promotion | Annouces promotion of given player to the given rank in chat, and launches corresponding fireworks on the given player, and sends them a title message | /congrats, /promo |
 |  | GeoPlugin.notes.loginNote | Displays the most recent note on players when they login |
 
+## Discord Module
+Allows the use of the notes commands from discord via a bot. Functionality made possible thanks to JDA.
+
+JDA Github Link: https://github.com/discord-jda/JDA
+
 ## XP Storage Module
 Player XP is stored in a SQLite database found at [serverDir]/plugins/GeoPlugin/GeoXPDB.db
 
