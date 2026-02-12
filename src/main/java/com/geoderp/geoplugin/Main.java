@@ -6,19 +6,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import com.geoderp.geoplugin.Commands.AdvanceVersion;
-import com.geoderp.geoplugin.Commands.GNote;
-import com.geoderp.geoplugin.Commands.GeoInfo;
-import com.geoderp.geoplugin.Commands.GeoKeeper;
-import com.geoderp.geoplugin.Commands.GeoPlugin;
-import com.geoderp.geoplugin.Commands.Playtime;
-import com.geoderp.geoplugin.Commands.Promotion;
-import com.geoderp.geoplugin.Listeners.DeathXP;
-import com.geoderp.geoplugin.Listeners.LoginNote;
-import com.geoderp.geoplugin.Listeners.PlaytimeTracker;
-import com.geoderp.geoplugin.Listeners.XPKeeperIntercept;
-import com.geoderp.geoplugin.Utility.NotesDatabase;
-import com.geoderp.geoplugin.Utility.XPDatabase;
+import com.geoderp.geoplugin.Commands.*;
+import com.geoderp.geoplugin.Listeners.*;
+import com.geoderp.geoplugin.Utility.*;
+
+import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.requests.GatewayIntent;
 
 import java.util.ArrayList;
 import java.io.File;
@@ -79,6 +72,17 @@ public class Main extends JavaPlugin {
             this.getCommand("promotion").setExecutor(new Promotion());
         }
 
+        // Discord Bot Module
+        if (getConfig().getBoolean("modules.discord-bot")) {
+            if (getConfig().getString("discord.token").equals("")) {
+                getLogger().warning("No Discord Bot Token in config. GeoPlugin's discord bot will not function without a token.");
+            } else {
+                JDABuilder.createLight(getConfig().getString("discord.token"),GatewayIntent.GUILD_MESSAGES,GatewayIntent.MESSAGE_CONTENT)
+                .addEventListeners(new DiscordBot(notesDB, getConfig().getString("discord.bot-channel")))
+                .build();
+            }
+        }
+
         this.getCommand("geoplugin").setExecutor(new GeoPlugin(this));
     }
     
@@ -101,18 +105,15 @@ public class Main extends JavaPlugin {
         config.addDefault("modules.playtime", true);
         config.addDefault("modules.xp-storage", true);
         config.addDefault("modules.chat-commands", true);
+        config.addDefault("modules.discord-bot", true);
         config.addDefault("options.login-notes", true);
         config.addDefault("options.login-playtime", true);
         config.addDefault("options.xp-store-on-death", true);
         config.addDefault("options.xp-death-percent-high", 1);
         config.addDefault("options.xp-death-percent-medium", 0.50);
         config.addDefault("options.xp-death-percent-low", 0.25);
-        config.addDefault("database.type", "sqlite");
-        config.addDefault("database.connection.address", "localhost");
-        config.addDefault("database.connection.port", "3306");
-        config.addDefault("database.connection.database", "GeoPlugin");
-        config.addDefault("database.connection.username", "root");
-        config.addDefault("database.connection.password", "");
+        config.addDefault("discord.token", "");
+        config.addDefault("discord.bot-channel", "-1");
 
         config.options().copyDefaults(true);
         saveConfig();

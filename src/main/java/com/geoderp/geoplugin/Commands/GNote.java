@@ -16,6 +16,7 @@ import java.util.UUID;
 
 public class GNote implements CommandExecutor{
     public NotesDatabase dbObj;
+    private final String discordPrefix = "DISCORD-";
     
     public GNote(NotesDatabase dbObj) {
         this.dbObj = dbObj;
@@ -47,6 +48,9 @@ public class GNote implements CommandExecutor{
                     }
                 }
                 return true;
+            }
+            else {
+                viewRecent(sender);
             }
         }
         else {
@@ -98,10 +102,7 @@ public class GNote implements CommandExecutor{
         message(sender, "§3First Joined Date: §7" + dbObj.getJoined(uuid));
         if(output.size() > 0) {
             for(int g = 0; g < output.size(); g++) {
-                String creator = output.get(g)[1];
-                if (!creator.equals("CONSOLE")) {
-                    creator = Bukkit.getOfflinePlayer(UUID.fromString(creator)).getName();
-                }
+                String creator = getCreator(output.get(g)[1]);
 
                 message(sender, " §3--- Note ID: §7" + output.get(g)[0] + " §3---");
                 message(sender, "§3Author: §7" + creator + "  §3Date: §7" + output.get(g)[2]);
@@ -133,10 +134,7 @@ public class GNote implements CommandExecutor{
         ArrayList<String[]> output = dbObj.selectRecentNotes();
         message(sender,"§b===== 5 most recent notes =====");
         for(int g = output.size()-1; g >= 0; g--) {
-            String creator = output.get(g)[1].trim().strip();
-            if (!creator.equals("CONSOLE")) {
-                creator = Bukkit.getOfflinePlayer(UUID.fromString(creator)).getName();
-            }
+            String creator = getCreator(output.get(g)[1]);
             String target = output.get(g)[3].trim().strip();
             target = Bukkit.getOfflinePlayer(UUID.fromString(target)).getName();
 
@@ -144,6 +142,15 @@ public class GNote implements CommandExecutor{
             message(sender, "§bPlayer: §7" + target + "  §bAuthor: §7" + creator + "  §bDate: §7" + output.get(g)[2]);
             message(sender, "§bNote: §f" + output.get(g)[4]);
         }
+    }
+
+    public String getCreator(String creatorStr) {
+        String creator = creatorStr.trim().strip();
+        if (!creator.equals("CONSOLE") && !creator.startsWith(discordPrefix)) {
+            creator = Bukkit.getOfflinePlayer(UUID.fromString(creator)).getName();
+        }
+
+        return creator;
     }
 
     public void message(CommandSender sender, String message) {
