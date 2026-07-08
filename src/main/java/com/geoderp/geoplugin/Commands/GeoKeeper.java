@@ -13,6 +13,7 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.util.StringUtil;
 
+import com.geoderp.geoplugin.Utility.UUIDParser;
 import com.geoderp.geoplugin.Utility.XP;
 import com.geoderp.geoplugin.Utility.XPDatabase;
 
@@ -324,6 +325,9 @@ public class GeoKeeper implements CommandExecutor, TabCompleter {
         int count = 1;
         for (String[] entry : top) {
             String name = Bukkit.getOfflinePlayer(UUID.fromString(entry[0])).getName();
+            if(name == null) {
+                name = UUIDParser.getUsername(entry[0]);
+            }
             int[] amount = XP.getLevelOfXP(Integer.parseInt(entry[1]));
             sender.sendMessage("§a" + count + ". " + name + ": " + amount[0] + " levels, " + amount[1] + " points.");
             count++;

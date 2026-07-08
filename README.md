@@ -1,5 +1,5 @@
 
-# Current Supported Minecraft Version: 1.21.11
+# Current Supported Minecraft Version: 26.2
 
 ## GeoPlugin
 This is a Minecraft Spigot plugin that adds features we use on the MCNSA community server.

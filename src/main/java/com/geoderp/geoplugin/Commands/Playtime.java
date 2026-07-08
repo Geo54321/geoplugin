@@ -11,6 +11,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import com.geoderp.geoplugin.Utility.NotesDatabase;
+import com.geoderp.geoplugin.Utility.UUIDParser;
 
 public class Playtime implements CommandExecutor {
     public NotesDatabase dbObj;
@@ -99,6 +100,9 @@ public class Playtime implements CommandExecutor {
         int count = 1;
         for (String[] entry : topTop) {
             String name = Bukkit.getOfflinePlayer(UUID.fromString(entry[0])).getName();
+            if(name == null) {
+                name = UUIDParser.getUsername(entry[0]);
+            }
             long[] times = dbObj.convertTime(Long.parseLong(entry[1]));
             sender.sendMessage("§d" + count + ". " + name + ": " + times[0] + "d " + times[1] + "h " + times[2] + "m");
             count++;
@@ -108,6 +112,9 @@ public class Playtime implements CommandExecutor {
         count = 1;
         for (String[] entry : currentTop) {
             String name = Bukkit.getOfflinePlayer(UUID.fromString(entry[0])).getName();
+            if(name == null) {
+                name = UUIDParser.getUsername(entry[0]);
+            }
             long[] times = dbObj.convertTime(Long.parseLong(entry[1]));
             sender.sendMessage("§d" + count + ". " + name + ": " + times[0] + "d " + times[1] + "h " + times[2] + "m");
             count++;

@@ -9,6 +9,7 @@ import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.entity.Player;
 
 import com.geoderp.geoplugin.Utility.NotesDatabase;
+import com.geoderp.geoplugin.Utility.UUIDParser;
 
 import java.util.ArrayList;
 import java.time.LocalDate;
@@ -98,6 +99,11 @@ public class GNote implements CommandExecutor{
         ArrayList<String[]> output = dbObj.selectAllNotes("target", uuid);
 
         String actualUsername = Bukkit.getOfflinePlayer(player).getName();
+
+        if (actualUsername == null) {
+            UUIDParser.getUsername(player);
+        }
+
         message(sender,"§3===== "+actualUsername+"'s notes =====");
         message(sender, "§3First Joined Date: §7" + dbObj.getJoined(uuid));
         if(output.size() > 0) {
@@ -135,8 +141,12 @@ public class GNote implements CommandExecutor{
         message(sender,"§b===== 5 most recent notes =====");
         for(int g = output.size()-1; g >= 0; g--) {
             String creator = getCreator(output.get(g)[1]);
-            String target = output.get(g)[3].trim().strip();
-            target = Bukkit.getOfflinePlayer(UUID.fromString(target)).getName();
+            String uuid = output.get(g)[3].trim().strip();
+            String target = Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName();
+
+            if (target == null) {
+                target = UUIDParser.getUsername(uuid);
+            }
 
             message(sender, " §b--- Note ID: §7" + output.get(g)[0] + "§b ---");
             message(sender, "§bPlayer: §7" + target + "  §bAuthor: §7" + creator + "  §bDate: §7" + output.get(g)[2]);
@@ -145,12 +155,16 @@ public class GNote implements CommandExecutor{
     }
 
     public String getCreator(String creatorStr) {
-        String creator = creatorStr.trim().strip();
-        if (!creator.equals("CONSOLE") && !creator.startsWith(discordPrefix)) {
-            creator = Bukkit.getOfflinePlayer(UUID.fromString(creator)).getName();
+        String uuid = creatorStr.trim().strip();
+        if (uuid.equals("CONSOLE") || uuid.startsWith(discordPrefix)) {
+            return uuid;
         }
-
-        return creator;
+        else if (Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName() != null) {
+            return Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName();
+        }
+        else {
+            return UUIDParser.getUsername(uuid);
+        }
     }
 
     public void message(CommandSender sender, String message) {
