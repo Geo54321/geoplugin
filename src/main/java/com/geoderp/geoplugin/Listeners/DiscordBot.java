@@ -112,6 +112,11 @@ public class DiscordBot extends ListenerAdapter {
         ArrayList<String[]> output = dbObj.selectAllNotes("target", uuid);
 
         String actualUsername = Bukkit.getOfflinePlayer(player).getName();
+
+        if (actualUsername == null) {
+            UUIDParser.getUsername(player);
+        }
+
         String message = "# "+actualUsername+"'s notes";
         message += "\nFirst Joined Date: " + dbObj.getJoined(uuid);
         if(output.size() > 0) {
@@ -140,6 +145,10 @@ public class DiscordBot extends ListenerAdapter {
             String target = output.get(g)[3].trim().strip();
             target = Bukkit.getOfflinePlayer(UUID.fromString(target)).getName();
 
+            if (target == null) {
+                target = UUIDParser.getUsername(uuid);
+            }
+
             String note = "\n**Note ID: " + output.get(g)[0] + "**\n" + 
             "Player: " + target + "  Author: " + creator + "  Date: " + output.get(g)[2] + "\n" + 
             "Note: " + output.get(g)[4];
@@ -151,12 +160,16 @@ public class DiscordBot extends ListenerAdapter {
     }
 
     public String getCreator(String creatorStr) {
-        String creator = creatorStr.trim().strip();
-        if (!creator.equals("CONSOLE") && !creator.startsWith(discordPrefix)) {
-            creator = Bukkit.getOfflinePlayer(UUID.fromString(creator)).getName();
+        String uuid = creatorStr.trim().strip();
+        if (uuid.equals("CONSOLE") || uuid.startsWith(discordPrefix)) {
+            return uuid;
         }
-
-        return creator;
+        else if (Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName() != null) {
+            return Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName();
+        }
+        else {
+            return UUIDParser.getUsername(uuid);
+        }
     }
 
     public void message(TextChannel text, String message) {

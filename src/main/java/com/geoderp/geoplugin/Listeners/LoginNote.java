@@ -51,10 +51,7 @@ public class LoginNote implements Listener {
             if(noteCount > 0) {
                 // Recent note
                 String[] recentNote = notes.get(noteCount-1);
-                String creator = recentNote[1];
-                if (!creator.equals("CONSOLE")) {
-                    creator = Bukkit.getOfflinePlayer(UUID.fromString(creator)).getName();
-                }
+                String creator = getCreator(recentNote[1]);
 
                 sendGenericMessage(disPlayer, "§6===== " + loggedPlayer.getName() + "'s most recent note =====");
                 sendGenericMessage(disPlayer, "§6Author: §7" + creator + " §6Date: §7" + recentNote[2]);
@@ -75,6 +72,19 @@ public class LoginNote implements Listener {
                 // No notes
                 sendGenericMessage(disPlayer, "§6" + loggedPlayer.getName() + " has no notes yet.");
             }
+        }
+    }
+
+    public String getCreator(String creatorStr) {
+        String uuid = creatorStr.trim().strip();
+        if (uuid.equals("CONSOLE") || uuid.startsWith(discordPrefix)) {
+            return uuid;
+        }
+        else if (Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName() != null) {
+            return Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName();
+        }
+        else {
+            return UUIDParser.getUsername(uuid);
         }
     }
 
