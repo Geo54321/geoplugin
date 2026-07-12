@@ -8,6 +8,7 @@ import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import com.geoderp.geoplugin.Utility.NotesDatabase;
+import com.geoderp.geoplugin.Utility.UUIDParser;
 
 import java.util.ArrayList;
 import java.util.UUID;
@@ -15,6 +16,7 @@ import java.util.UUID;
 public class LoginNote implements Listener {
     public NotesDatabase dbObj;
     public JavaPlugin plugin;
+    private final String discordPrefix = "DISCORD-";
 
     public LoginNote(NotesDatabase dbObj, JavaPlugin plugin) {
         this.dbObj = dbObj;

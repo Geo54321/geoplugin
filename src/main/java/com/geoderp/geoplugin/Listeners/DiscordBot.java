@@ -10,6 +10,7 @@ import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
 
 import com.geoderp.geoplugin.Utility.NotesDatabase;
+import com.geoderp.geoplugin.Utility.UUIDParser;
 
 import net.dv8tion.jda.api.entities.channel.ChannelType;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
@@ -136,14 +137,13 @@ public class DiscordBot extends ListenerAdapter {
         message(text, message);
     }
 
-    @SuppressWarnings("deprecation")
     public void viewRecent(TextChannel text) {
         ArrayList<String[]> output = dbObj.selectRecentNotes();
         String message = "# 5 most recent notes";
         for(int g = output.size()-1; g >= 0; g--) {
             String creator = getCreator(output.get(g)[1]);
-            String target = output.get(g)[3].trim().strip();
-            target = Bukkit.getOfflinePlayer(UUID.fromString(target)).getName();
+            String uuid = output.get(g)[3].trim().strip();
+            String target = Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName();
 
             if (target == null) {
                 target = UUIDParser.getUsername(uuid);
