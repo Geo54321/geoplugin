@@ -42,6 +42,7 @@ public class Main extends JavaPlugin {
         // Notes Module
         if (getConfig().getBoolean("modules.notes")) {
             this.getCommand("gnote").setExecutor(new GNote(notesDB));
+            this.getCommand("recentplayers").setExecutor(new RecentPlayers(notesDB));
             getServer().getPluginManager().registerEvents(new LoginNote(notesDB, this), this);
         }
 

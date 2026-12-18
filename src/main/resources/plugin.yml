@@ -1,6 +1,6 @@
 main: com.geoderp.geoplugin.Main
 name: GeoPlugin
-version: 5.22.1
+version: 5.23.1
 author: GeoDerp
 api-version: 1.21
 description: Add player notes, XP storage, and much more!
@@ -44,6 +44,11 @@ commands:
       [gplaytime, played, gplayed]
     permission-message: I need to you to stop. That...command... it's making people nervous.
     usage: "Usage: /playtime or /playtime top or /playtime (username)"
+  recentplayers:
+    description: Used to display recent players for potential promotions
+    permissions: GeoPlugin.commands.recentplayers
+    permission-message: I need to you to stop. That...command... it's making people nervous.
+    usage: "Usage /recentplayers or /recentplayers clear"
   advanceserverversion:
     description: Used to "advance" the game version or the server. Moves current playtime to previous and drops the current xp table.
     permission-message: I need to you to stop. That...command... it's making people nervous.
@@ -65,7 +70,8 @@ permissions:
       GeoPlugin.commands.gnote: true
       GeoPlugin.notes.loginNote: true
       GeoPlugin.notes.loginPlaytime: true
-      GeoPlugin.commands.promotions: true
+      GeoPlugin.commands.promotion: true
+      GeoPlugin.commands.recentplayers: true
   GeoPlugin.commands.geokeeper.others:
     description: Allows usage of other players geokeepers
     default: op
@@ -98,9 +104,6 @@ permissions:
       GeoPlugin.commands.geoinfo: true
       GeoPlugin.notes.*: true
       GeoPlugin.geokeeper.*: true
-      GeoPlugin.geoartifact.*: true
-      GeoPlugin.mechanics.*: true
       GeoPlugin.geoplugin.*: true
       GeoPlugin.chat.*: true
-      GeoPlugin.jank.*: true
   

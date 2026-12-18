@@ -52,6 +52,11 @@ public class PlaytimeTracker implements Listener {
             dbObj.addJoined(uuid, dateString);
             Bukkit.broadcastMessage("§c" + player.getName() + " joined the server for the first time!");
         }
+
+        // Recent Players check
+        if (dbObj.selectID("recent","player",uuid) == -1) {
+            dbObj.addRecentPlayer(uuid);
+        }
         
         // Playtime check
         if (dbObj.selectID("playtime","player",uuid) == -1) {

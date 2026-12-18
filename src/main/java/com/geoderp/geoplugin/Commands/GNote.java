@@ -101,7 +101,7 @@ public class GNote implements CommandExecutor{
         String actualUsername = Bukkit.getOfflinePlayer(player).getName();
 
         if (actualUsername == null) {
-            UUIDParser.getUsername(player);
+            actualUsername = UUIDParser.getUsername(player);
         }
 
         message(sender,"§3===== "+actualUsername+"'s notes =====");

@@ -18,6 +18,7 @@ public class NotesDatabase {
         connect();
         createNoteTable();
         createJoinDateTable();
+        createRecentPlayersTable();
         createPlaytimeTable();
     }
 
@@ -73,6 +74,9 @@ public class NotesDatabase {
         }
         else if (table.equals("joined")) {
             sql = "SELECT id FROM joined WHERE "+ criteria +" = ?";
+        }
+        else if (table.equals("recent")) {
+            sql = "SELECT id FROM recent WHERE "+ criteria +" = ?";
         }
 
         try {
@@ -258,6 +262,66 @@ public class NotesDatabase {
         }
 
         return joined;
+    }
+
+    // RECENT PLAYERS TABLE INTERACTIONS
+
+    public void createRecentPlayersTable() {
+        try {
+            Statement stmt = db.createStatement();
+            String sql = "CREATE TABLE IF NOT EXISTS recent(id integer PRIMARY KEY, player text);";
+            stmt.executeUpdate(sql);
+            stmt.close();
+        }
+        catch (Exception e) {
+            Plugin.getLogger().log(Level.INFO, "Error creating join date table in " + dbPath + " database: " + e);
+        }
+    }
+
+    public void addRecentPlayer(String player) {
+        String sql = "INSERT INTO recent(player) VALUES(?)";
+
+        try {
+            PreparedStatement stmt = db.prepareStatement(sql);
+            stmt.setString(1, player);
+            stmt.executeUpdate();
+            stmt.close();
+        }
+        catch (Exception e) {
+            Plugin.getLogger().log(Level.INFO, "Error inserting into " + dbPath + " database: " + e);
+        }
+    }
+
+    public ArrayList<String> getRecentPlayers() {
+        ArrayList<String> results = new ArrayList<String>();
+        String sql = "SELECT * FROM recent";
+
+        try {
+            PreparedStatement stmt = db.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
+
+            while(rs.next()) {
+                results.add(rs.getString("player"));
+            }
+            return results;
+        }
+        catch (Exception e) {
+            Plugin.getLogger().log(Level.INFO, "Error selecting date from " + dbPath + " database: " + e);
+        }
+
+        return results;
+    }
+
+    public void clearRecentPlayers() {
+        String sql = "DELETE FROM recent";
+
+        try {
+            PreparedStatement stmt = db.prepareStatement(sql);
+            stmt.executeUpdate();
+        }
+        catch (Exception e) {
+            Plugin.getLogger().log(Level.INFO, "Error removing entries " + dbPath + " database: " + e);
+        }
     }
 
     // PLAYTIME TABLE INTERACTIONS

@@ -1,5 +1,5 @@
 
-# Current Supported Minecraft Version: 26.2
+# Current Supported Minecraft Version: 26.4.x
 
 ## GeoPlugin
 This is a Minecraft Spigot plugin that adds features we use on the MCNSA community server.
@@ -19,6 +19,7 @@ Notes are stored in a SQLite database found at [serverDir]/plugins/GeoPlugin/Geo
 | /gnote recent | GeoPlugin.commands.gnote | Views the 5 most recent notes |
 | /gnote [remove/delete] [noteID] | GeoPlugin.commands.gnote.remove | Remove the note with given ID from the database |
 | /promotion [username] [rank] | GeoPlugin.commands.promotion | Annouces promotion of given player to the given rank in chat, and launches corresponding fireworks on the given player, and sends them a title message | /congrats, /promo |
+| /recentplayers (clear) | GeoPlugin.commands.recentPlayers | Views or clears the list of recent players |
 |  | GeoPlugin.notes.loginNote | Displays the most recent note on players when they login |
 
 ## Discord Module
@@ -65,6 +66,7 @@ Links to the MCNSA website for more details on plugin features. Usage: /geoinfo
             - GeoPlugin.notes.loginNote -- Allows view of play login note
             - GeoPlugin.notes.loginPlaytime -- Allows view of login playtime
             - GeoPlugin.commands.promotion -- Allows usage of /promotion
+            - GeoPlugin.commands.recentPlayers -- Allows usage of /recentplayers
         - GeoPlugin.commands.gnote.remove -- Allows removal of notes with /gnote
     - GeoPlugin.geokeeper.*
         - GeoPlugin.commands.geokeeper -- Allows use of /geokeeper
@@ -75,4 +77,3 @@ Links to the MCNSA website for more details on plugin features. Usage: /geoinfo
     - GeoPlugin.geoplugin.*
         - GeoPlugin.commands.geoplugin -- Allows use of /geoplugin
         - GeoPlugin.commands.geoplugin.reload -- Allows reload of config file
-        - GeoPlugin.commands.geoplugin.magnet -- Allows usage of the magnet subcommand
